@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enhanced Cosmetics | Client Consultation Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --purple:#1a1a1a;--purple-deep:#0d0d0d;--purple-light:#3a3a3a;--purple-glow:rgba(26,26,26,.06);
+  --gold:#c4a265;--gold-light:#d4b87a;--gold-dark:#b08f50;
+  --rose:#c4908a;--rose-light:#d4a8a3;
+  --bg:#f5f0eb;--bg-card:#FFFFFF;--bg-section:rgba(196,162,101,.06);
+  --text:#1a1a1a;--text-light:#6b6560;--text-faint:#9b9590;
+  --border:#ede6df;--border-focus:var(--gold);
+  --success:#8a9a7b;--error:#c4908a;
+  --radius:12px;--radius-sm:8px;
+  --shadow:0 2px 20px rgba(26,26,26,.06);
+  --shadow-hover:0 4px 30px rgba(26,26,26,.10);
+  --transition:all .3s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Outfit',sans-serif;font-weight:400;font-size:15px;
+  color:var(--text);background:var(--bg);line-height:1.65;
+  min-height:100vh;
+  background-image:
+    radial-gradient(ellipse at 20% 0%,rgba(26,26,26,.03) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 100%,rgba(196,162,101,.04) 0%,transparent 50%);
+}
+
+/* ── Header ── */
+.form-header{
+  text-align:center;padding:48px 24px 40px;
+  background:linear-gradient(135deg,var(--purple-deep) 0%,var(--purple) 50%,var(--purple-light) 100%);
+  color:#fff;position:relative;overflow:hidden;
+}
+.form-header::before{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle at 30% 40%,rgba(255,255,255,.05) 0%,transparent 50%);
+  animation:shimmer 15s ease-in-out infinite alternate;
+}
+@keyframes shimmer{0%{transform:translate(0,0)}100%{transform:translate(5%,3%)}}
+.form-header h1{
+  font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(32px,5vw,44px);
+  letter-spacing:.02em;position:relative;margin-bottom:8px;
+}
+.form-header .gold-line{
+  width:60px;height:2px;background:var(--gold);margin:16px auto;
+  position:relative;
+}
+.form-header p{
+  font-size:15px;opacity:.85;max-width:500px;margin:0 auto;
+  position:relative;line-height:1.7;
+}
+
+/* ── Container ── */
+.form-container{
+  max-width:680px;margin:0 auto;padding:24px 16px 80px;
+}
+
+/* ── Progress ── */
+.progress-wrap{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,240,235,.95);backdrop-filter:blur(12px);
+  padding:16px 0 12px;margin-bottom:24px;
+  border-bottom:1px solid var(--border);
+}
+.progress-bar{
+  height:4px;background:var(--border);border-radius:4px;overflow:hidden;
+  margin-bottom:8px;
+}
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-light));
+  border-radius:4px;transition:width .5s cubic-bezier(.4,0,.2,1);width:0%;
+}
+.progress-text{
+  font-size:12px;color:var(--text-faint);text-align:center;
+  font-weight:500;letter-spacing:.04em;text-transform:uppercase;
+}
+
+/* ── Steps / Sections ── */
+.form-step{
+  display:none;opacity:0;transform:translateY(16px);
+  transition:opacity .4s ease,transform .4s ease;
+}
+.form-step.active{display:block;opacity:1;transform:translateY(0)}
+
+.section-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:32px 28px;margin-bottom:20px;
+  box-shadow:var(--shadow);transition:var(--transition);
+}
+.section-card:hover{box-shadow:var(--shadow-hover)}
+
+.section-title{
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:24px;color:var(--purple);margin-bottom:4px;
+}
+.section-subtitle{
+  font-size:13px;color:var(--text-faint);margin-bottom:24px;
+  font-weight:500;letter-spacing:.03em;text-transform:uppercase;
+}
+.section-desc{
+  font-size:14px;color:var(--text-light);line-height:1.75;
+  margin-bottom:24px;padding:16px 20px;
+  background:var(--bg-section);border-radius:var(--radius-sm);
+  border-left:3px solid var(--gold);
+}
+
+/* ── Form Elements ── */
+.field-group{margin-bottom:20px}
+.field-group label{
+  display:block;font-weight:500;font-size:14px;
+  margin-bottom:6px;color:var(--text);
+}
+.field-group label .req{color:var(--error);margin-left:2px}
+
+input[type="text"],input[type="email"],input[type="tel"],input[type="date"],
+select,textarea{
+  width:100%;padding:12px 16px;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  font-family:'Outfit',sans-serif;font-size:15px;color:var(--text);
+  background:var(--bg-card);transition:var(--transition);
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--border-focus);
+  box-shadow:0 0 0 3px var(--purple-glow);
+}
+textarea{resize:vertical;min-height:80px}
+select{cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6770' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:36px;
+}
+
+/* ── Checkboxes & Radios ── */
+.checkbox-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:8px;margin-top:8px;
+}
+.checkbox-item,.radio-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);cursor:pointer;
+  transition:var(--transition);font-size:14px;
+  background:var(--bg-card);
+}
+.checkbox-item:hover,.radio-item:hover{
+  border-color:var(--purple-light);background:var(--purple-glow);
+}
+.checkbox-item input,.radio-item input{
+  width:18px;height:18px;accent-color:var(--gold);
+  cursor:pointer;flex-shrink:0;
+}
+.checkbox-item.checked,.radio-item.checked{
+  border-color:var(--purple);background:var(--purple-glow);
+}
+
+.radio-group{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.radio-item{flex:1;min-width:80px;justify-content:center}
+
+/* ── Info blocks (risks, aftercare) ── */
+.info-block{
+  background:linear-gradient(135deg,rgba(196,162,101,.05),rgba(237,230,223,.3));
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:20px 24px;margin:16px 0;
+}
+.info-block h4{
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:17px;color:var(--purple);margin-bottom:12px;
+}
+.info-block ul{
+  list-style:none;padding:0;
+}
+.info-block li{
+  font-size:13.5px;line-height:1.7;color:var(--text-light);
+  padding:4px 0 4px 20px;position:relative;
+}
+.info-block li::before{
+  content:'';position:absolute;left:0;top:11px;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold);
+}
+
+/* ── Consent items ── */
+.consent-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px 18px;margin-bottom:10px;
+  border:1.5px solid var(--border);border-radius:var(--radius-sm);
+  transition:var(--transition);cursor:pointer;
+  background:var(--bg-card);
+}
+.consent-item:hover{border-color:var(--purple-light);background:var(--purple-glow)}
+.consent-item.checked{border-color:var(--success);background:rgba(138,154,123,.06)}
+.consent-item input{
+  width:20px;height:20px;accent-color:var(--success);
+  margin-top:2px;flex-shrink:0;cursor:pointer;
+}
+.consent-item span{font-size:14px;line-height:1.6;color:var(--text)}
+
+/* ── Navigation Buttons ── */
+.nav-buttons{
+  display:flex;gap:12px;margin-top:28px;justify-content:space-between;
+}
+.btn{
+  padding:14px 32px;border:none;border-radius:var(--radius-sm);
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;
+  cursor:pointer;transition:var(--transition);
+  letter-spacing:.02em;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--purple),var(--purple-deep));
+  color:#fff;flex:1;max-width:220px;
+  box-shadow:0 4px 16px rgba(26,26,26,.2);
+}
+.btn-primary:hover{
+  transform:translateY(-1px);
+  box-shadow:0 6px 24px rgba(26,26,26,.25);
+}
+.btn-secondary{
+  background:transparent;color:var(--purple);
+  border:1.5px solid var(--border);
+}
+.btn-secondary:hover{border-color:var(--purple);background:var(--purple-glow)}
+.btn-submit{
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold));
+  color:#fff;width:100%;padding:16px;font-size:16px;
+  box-shadow:0 4px 16px rgba(196,162,101,.3);
+}
+.btn-submit:hover{
+  transform:translateY(-1px);
+  box-shadow:0 6px 24px rgba(196,162,101,.4);
+}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+
+/* ── Welcome Screen ── */
+.welcome-card{text-align:center;padding:48px 32px}
+.welcome-card .icon{
+  width:72px;height:72px;margin:0 auto 24px;
+  background:linear-gradient(135deg,var(--purple-glow),rgba(201,169,78,.1));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:32px;
+}
+.welcome-card h2{
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:28px;color:var(--purple);margin-bottom:16px;
+}
+.welcome-card p{color:var(--text-light);line-height:1.8;margin-bottom:12px;font-size:14.5px}
+
+/* ── Success Screen ── */
+.success-screen{text-align:center;padding:60px 32px}
+.success-screen .check-circle{
+  width:80px;height:80px;margin:0 auto 24px;
+  background:linear-gradient(135deg,var(--success),#a3b396);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:36px;
+  animation:popIn .5s cubic-bezier(.175,.885,.32,1.275);
+}
+@keyframes popIn{0%{transform:scale(0)}100%{transform:scale(1)}}
+.success-screen h2{
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:28px;color:var(--purple);margin-bottom:12px;
+}
+.success-screen p{color:var(--text-light);line-height:1.8;font-size:14.5px}
+
+/* ── Validation ── */
+.field-error{border-color:var(--error)!important}
+.error-msg{font-size:12px;color:var(--error);margin-top:4px;display:none}
+.field-error ~ .error-msg{display:block}
+
+/* ── Responsive ── */
+@media(max-width:600px){
+  .section-card{padding:24px 20px}
+  .checkbox-grid{grid-template-columns:1fr}
+  .nav-buttons{flex-direction:column-reverse}
+  .btn{width:100%;max-width:100%!important;text-align:center}
+  .form-header{padding:36px 20px 32px}
+  .welcome-card{padding:32px 20px}
+}
+
+/* ── Spinner ── */
+.spinner{
+  display:inline-block;width:20px;height:20px;
+  border:2.5px solid rgba(255,255,255,.3);
+  border-top-color:#fff;border-radius:50%;
+  animation:spin .6s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── Collapsible info ── */
+.collapsible-trigger{
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;padding:12px 16px;
+  background:var(--bg-section);border-radius:var(--radius-sm);
+  border:1px solid var(--border);margin-bottom:8px;
+  transition:var(--transition);
+}
+.collapsible-trigger:hover{border-color:var(--purple-light)}
+.collapsible-trigger h4{
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  font-size:16px;color:var(--purple);margin:0;
+}
+.collapsible-trigger .arrow{
+  transition:transform .3s ease;font-size:12px;color:var(--text-faint);
+}
+.collapsible-trigger.open .arrow{transform:rotate(180deg)}
+.collapsible-content{
+  max-height:0;overflow:hidden;transition:max-height .4s ease;
+}
+.collapsible-content.open{max-height:2000px}
+</style>
+</head>
+<body>
+
+<header class="form-header">
+  <img src="data:image/png;base64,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" alt="Enhanced Cosmetics" style="max-width:220px;height:auto;margin-bottom:16px;border-radius:8px;position:relative">
+  <div class="gold-line"></div>
+  <p style="position:relative">Client Consultation &amp; Consent Form</p>
+</header>
+
+<div class="form-container">
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText">Step 1 of 12</div>
+  </div>
+
+  <form id="consultForm" novalidate>
+
+    <!-- ═══════════════ STEP 0: WELCOME ═══════════════ -->
+    <div class="form-step active" data-step="0">
+      <div class="section-card welcome-card">
+        <div style="background:#1a1a1a;border-radius:12px;padding:20px 32px;display:inline-block;margin-bottom:20px"><img src="data:image/png;base64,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" alt="Enhanced Cosmetics" style="max-width:200px;height:auto;display:block"></div>
+        <h2>Welcome!</h2>
+        <p>Thank you for choosing Enhanced Cosmetics for your treatment. Please complete this form carefully and honestly before your appointment.</p>
+        <p>Once complete, Denise will review your form and send the sensitivity patch test (where applicable), which must be completed at least 24 hours before treatment.</p>
+        <p style="margin-top:16px;font-style:italic;color:var(--gold-dark)">Denise x<br>Enhanced Cosmetics, Milton Keynes</p>
+      </div>
+      <div class="nav-buttons" style="justify-content:center">
+        <button type="button" class="btn btn-primary" onclick="nextStep()">Get Started →</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ STEP 1: SERVICE SELECTION ═══════════════ -->
+    <div class="form-step" data-step="1">
+      <div class="section-card">
+        <div class="section-title">Your Procedure</div>
+        <div class="section-subtitle">Step 1 of 12</div>
+        <div class="field-group">
+          <label>I am having the following procedure carried out: <span class="req">*</span></label>
+          <div class="radio-group" style="flex-direction:column">
+            <label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="service" value="PMU Brows" required> Permanent Eyebrows (PMU Brows)</label>
+            <label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="service" value="Lip Blush"> Lip Blush</label>
+            <label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="service" value="Permanent Eyeliner"> Permanent Eyeliner</label>
+            <label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="service" value="Scalp Micropigmentation"> Scalp Micropigmentation (SMP)</label>
+            <label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="service" value="Laser Tattoo Removal"> Laser Tattoo Removal</label>
+          </div>
+          <div class="error-msg">Please select a service</div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ STEP 2: PERSONAL DETAILS ═══════════════ -->
+    <div class="form-step" data-step="2">
+      <div class="section-card">
+        <div class="section-title">Personal Details</div>
+        <div class="section-subtitle">Step 2 of 12</div>
+        <div class="field-group"><label>First Name <span class="req">*</span></label><input type="text" name="firstName" required></div>
+        <div class="field-group"><label>Last Name <span class="req">*</span></label><input type="text" name="lastName" required></div>
+        <div class="field-group"><label>Date of Birth <span class="req">*</span></label><input type="date" name="dob" required></div>
+        <div class="field-group"><label>Address (including postcode) <span class="req">*</span></label><textarea name="address" rows="2" required></textarea></div>
+        <div class="field-group"><label>Email Address <span class="req">*</span></label><input type="email" name="email" required></div>
+        <div class="field-group"><label>Mobile Number <span class="req">*</span></label><input type="tel" name="mobile" required></div>
+        <div class="field-group"><label>Your Doctor / GP Name</label><input type="text" name="gpName"></div>
+        <div class="field-group"><label>Surgery Name and Address</label><input type="text" name="surgeryAddress"></div>
+        <div class="field-group"><label>Emergency Contact Name &amp; Relationship <span class="req">*</span></label><input type="text" name="emergencyName" required></div>
+        <div class="field-group"><label>Emergency Contact Phone Number <span class="req">*</span></label><input type="tel" name="emergencyPhone" required></div>
+      </div>
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ STEP 3: MEDICATIONS ═══════════════ -->
+    <div class="form-step" data-step="3">
+      <div class="section-card">
+        <div class="section-title">Medical Health</div>
+        <div class="section-subtitle">Step 3 of 12 — Medications &amp; Recent Substances</div>
+        <div class="field-group">
+          <label>Please list all medications taken in the last 6 months (including over-the-counter, supplements, and herbal remedies). Type 'None' if not applicable.</label>
+          <textarea name="medications" rows="3"></textarea>
+        </div>
+        <div class="field-group">
+          <label>Have you taken any of the following in the last <strong>two days</strong>? (tick all that apply)</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="recentSubstances" value="Aspirin"> Aspirin</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="recentSubstances" value="Ibuprofen"> Ibuprofen</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="recentSubstances" value="Coumadin/Warfarin"> Coumadin / Warfarin</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="recentSubstances" value="Alcohol"> Alcohol</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="recentSubstances" value="Other blood thinner"> Other blood-thinning medication</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Have you received any of the following in the past <strong>12 months</strong>? (tick all that apply)</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="recentTreatments" value="Chemotherapy"> Chemotherapy</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="recentTreatments" value="Radiotherapy"> Radiotherapy</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="recentTreatments" value="Immunosuppressive therapy"> Immunosuppressive therapy</label>
+          </div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ STEP 4: ALLERGIES ═══════════════ -->
+    <div class="form-step" data-step="4">
+      <div class="section-card">
+        <div class="section-title">Allergy Screening</div>
+        <div class="section-subtitle">Step 4 of 12</div>
+        <div class="field-group">
+          <label>Have you ever had an allergic reaction to any of the following? (tick all that apply, leave blank if none)</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="allergies" value="Adrenaline"> Adrenaline</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="allergies" value="Anaesthetics/Lidocaine"> Anaesthetics / Lidocaine</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="allergies" value="Cosmetics"> Cosmetics / Skincare</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="allergies" value="Crayons/Pigments"> Crayons / Pigments</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="allergies" value="Drugs"> Drugs</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="allergies" value="Foods"> Foods</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="allergies" value="Glycerine"> Glycerine</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="allergies" value="Hair dyes"> Hair dyes</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="allergies" value="Lanolin"> Lanolin</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="allergies" value="Latex"> Latex</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="allergies" value="Medication"> Medication</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="allergies" value="Metals"> Metals (nickel, iron oxide)</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="allergies" value="Nuts"> Nuts</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="allergies" value="Paints"> Paints</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>If you ticked any of the above, please provide details including the reaction experienced:</label>
+          <textarea name="allergyDetails" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ STEP 5: MEDICAL CONDITIONS ═══════════════ -->
+    <div class="form-step" data-step="5">
+      <div class="section-card">
+        <div class="section-title">Medical Conditions</div>
+        <div class="section-subtitle">Step 5 of 12 — Please take your time</div>
+        <div class="field-group">
+          <label>Please tick any medical conditions that apply to you (past or present). Leave blank if none apply.</label>
+          <div class="checkbox-grid" id="conditionsGrid"></div>
+        </div>
+        <div class="field-group">
+          <label>If you ticked any conditions above, please provide further details:</label>
+          <textarea name="conditionDetails" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ STEP 6: PREVIOUS TREATMENTS ═══════════════ -->
+    <div class="form-step" data-step="6">
+      <div class="section-card">
+        <div class="section-title">Previous Treatments</div>
+        <div class="section-subtitle">Step 6 of 12</div>
+        <div class="field-group">
+          <label>Have you ever had any of the following? (tick all that apply, leave blank if none)</label>
+          <div class="checkbox-grid" id="prevTreatmentsGrid"></div>
+        </div>
+        <div class="field-group">
+          <label>If you ticked any of the above, please provide additional details (dates, locations, etc.):</label>
+          <textarea name="prevTreatmentDetails" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ STEP 7: SERVICE-SPECIFIC (DYNAMIC) ═══════════════ -->
+    <div class="form-step" data-step="7">
+      <div class="section-card" id="serviceSpecificCard">
+        <div class="section-title" id="serviceTitle">Procedure Details</div>
+        <div class="section-subtitle">Step 7 of 12 — Specific to your treatment</div>
+        <div id="serviceContent"></div>
+      </div>
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ STEP 8: RISKS & INFO (DYNAMIC) ═══════════════ -->
+    <div class="form-step" data-step="8">
+      <div class="section-card">
+        <div class="section-title">Important Information</div>
+        <div class="section-subtitle">Step 8 of 12 — Risks, Pre-care &amp; Aftercare</div>
+        <div id="risksContent"></div>
+      </div>
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ STEP 9: ANAESTHETIC CONSENT ═══════════════ -->
+    <div class="form-step" data-step="9">
+      <div class="section-card">
+        <div class="section-title">Anaesthetic Consent</div>
+        <div class="section-subtitle">Step 9 of 12</div>
+        <div class="section-desc">
+          A topical anaesthetic will be applied to numb the skin before your treatment. It is applied to the surface, not injected. The effects vary from person to person. Denise cannot guarantee you will not experience discomfort and cannot be held liable if the area does not numb.
+        </div>
+        <div class="info-block">
+          <h4>Please be aware:</h4>
+          <ul>
+            <li>Allergic reactions can occur. If you experience a reaction, notify Denise immediately and contact your doctor. If severe, go to A&amp;E.</li>
+            <li>Reactions may include redness, itching, swelling, rash, blistering, or dryness.</li>
+            <li>Swelling and redness may last 1-5 days following treatment.</li>
+            <li><strong>For eyeliner treatments:</strong> Eyes must remain closed during numbing. If anaesthetic enters the eye, inform Denise immediately. Corneal abrasion is rare but possible.</li>
+          </ul>
+        </div>
+        <div class="consent-item dynamic-consent">
+          <input type="checkbox" name="anaestheticConsent" value="agreed">
+          <span>I have read and fully understood the above information and the risks involved with the use of anaesthetic. I consent to its application for my treatment. <span class="req">*</span></span>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ STEP 10: GENERAL CONSENT ═══════════════ -->
+    <div class="form-step" data-step="10">
+      <div class="section-card">
+        <div class="section-title">Consent &amp; Declarations</div>
+        <div class="section-subtitle">Step 10 of 12 — Please confirm each statement</div>
+        <div id="consentStatements"></div>
+      </div>
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ STEP 11: PHOTO CONSENT & PATCH TEST ═══════════════ -->
+    <div class="form-step" data-step="11">
+      <div class="section-card">
+        <div class="section-title">Final Steps</div>
+        <div class="section-subtitle">Step 11 of 12 — Photo Consent &amp; Patch Test</div>
+
+        <h3 style="font-family:'Cormorant Garamond',serif;color:var(--purple);font-size:20px;margin-bottom:12px">Photo Consent</h3>
+        <div class="consent-item dynamic-consent">
+          <input type="checkbox" name="photoConsentClinical" value="agreed">
+          <span>I consent to before and after photographs being taken for clinical records and treatment documentation. <span class="req">*</span></span>
+        </div>
+        <div class="field-group" style="margin-top:12px">
+          <label>I consent to my photographs being used on Enhanced Cosmetics' website, social media, and marketing materials. <em>(You may decline without affecting your treatment.)</em></label>
+          <div class="radio-group">
+            <label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="photoConsentMarketing" value="Yes"> Yes</label>
+            <label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="photoConsentMarketing" value="No"> No</label>
+          </div>
+        </div>
+
+        <div id="patchTestSection">
+          <h3 style="font-family:'Cormorant Garamond',serif;color:var(--purple);font-size:20px;margin:28px 0 12px">Sensitivity Patch Test</h3>
+          <div class="info-block">
+            <h4>Patch Test Instructions</h4>
+            <ul>
+              <li><strong>The test must be completed at least 24 hours before your procedure.</strong> Non-compliance may result in rescheduling.</li>
+              <li>Place the pigment sample on one plaster and the anaesthetic on another.</li>
+              <li>Position behind each ear, top of arm, thigh, or bum. NOT in the crease of knee or elbow.</li>
+              <li>After 24 hours, remove and examine. No redness, swelling, or itching = safe to proceed.</li>
+              <li>If you experience symptoms, remove immediately, flush with cold water, and contact Denise.</li>
+              <li>The colour enclosed is for testing only. Your treatment colour will be mixed on the day.</li>
+            </ul>
+          </div>
+          <div class="consent-item dynamic-consent">
+            <input type="checkbox" name="patchTestConsent" value="agreed">
+            <span>I have read and understood the patch test instructions. I have completed the test as instructed and experienced no reaction. <span class="req">*</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="nextStep()">Review &amp; Submit →</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ STEP 12: REVIEW & SUBMIT ═══════════════ -->
+    <div class="form-step" data-step="12">
+      <div class="section-card" style="text-align:center">
+        <div class="section-title">Review &amp; Submit</div>
+        <div class="section-subtitle">Step 12 of 12</div>
+        <p style="color:var(--text-light);margin-bottom:24px;line-height:1.8">
+          Please review your answers before submitting. Once submitted, your form will be sent to Denise at Enhanced Cosmetics for review.
+        </p>
+        <div id="reviewSummary" style="text-align:left;margin-bottom:24px"></div>
+        <button type="button" class="btn btn-submit" id="submitBtn" onclick="submitForm()">
+          Submit My Form
+        </button>
+        <p style="font-size:12px;color:var(--text-faint);margin-top:12px">
+          By submitting, you confirm all information provided is accurate and complete.
+        </p>
+      </div>
+      <div class="nav-buttons" style="justify-content:center">
+        <button type="button" class="btn btn-secondary" onclick="prevStep()">← Back to edit</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SUCCESS ═══════════════ -->
+    <div class="form-step" data-step="99">
+      <div class="section-card success-screen">
+        <div class="check-circle">✓</div>
+        <h2>Thank You!</h2>
+        <p>Your consultation form has been submitted successfully.</p>
+        <p style="margin-top:12px">Denise will review your information and be in touch regarding your sensitivity patch test and appointment details.</p>
+        <div style="background:#1a1a1a;border-radius:12px;padding:16px 28px;display:inline-block;margin-top:24px"><img src="data:image/png;base64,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" alt="Enhanced Cosmetics" style="max-width:160px;height:auto;display:block"></div>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+// DATA: Medical conditions, previous treatments, service content
+// ══════════════════════════════════════════════════
+const CONDITIONS = [
+  "Abnormal Heart Condition","Acne","Alcohol Dependency","Alopecia","Anaemia",
+  "Artificial Heart Valves / Joints","Autoimmune Disorder","Bruise or Bleed Easily",
+  "Cancer (current or previous)","Cataracts","Circulatory Problems",
+  "Cold Sores / Herpes Simplex","Dermatitis or Skin Sensitivity",
+  "Diabetes (Type 1 or Type 2)","Eczema","Epilepsy","Fainting Spells or Dizziness",
+  "Glaucoma or Eye Conditions","Hair Loss (recent or ongoing)","Healing Problems",
+  "Hepatitis (A, B, or C)","High Blood Pressure","HIV or AIDS",
+  "Hormonal Changes / HRT","Hyperpigmentation","Hypertension","Hypertrophic Scars",
+  "Keloid Scars","Kidney Disease","Liver Disease","Low Blood Pressure",
+  "Mitral Valve Prolapse","Palpitations","Pregnant or Breastfeeding",
+  "Prolonged Bleeding","Prosthetic Hip or Joint","Protruding or Varicose Veins",
+  "Psoriasis","Retinal Detachment","Rheumatic Fever","Rosacea","Scar Easily",
+  "Seizures","Sensitivity to Cosmetics","Shingles (within last 6 months)",
+  "Spider Veins","Stomach Ulcers","Stroke","Thyroid Abnormalities",
+  "Trichotillomania","Tuberculosis","Tumours, Growths, or Cysts"
+];
+
+const PREV_TREATMENTS = [
+  "Accutane / Roaccutane (within last 6 months)","AHA / Glycolic Acid (within last 2 weeks)",
+  "Botox / Botulinum Toxin","Chemical or Laser Peel (within 6 months)",
+  "Collagen Injections","Contact Lenses","Cortisone (within last 6 months)",
+  "Dermal Fillers","Eyelash or Eyebrow Tint","Fat Transfer Injections",
+  "Gore-Tex Implants / Silicone Injections","LASIK or Eye Surgery",
+  "Microneedling (within last 4 weeks)","Other Tattoos (body or cosmetic)",
+  "Pacemaker","Retin-A / Tretinoin (within 6 months)","Sunbed Use (within last 2 weeks)"
+];
+
+const SERVICE_DATA = {
+  "PMU Brows": {
+    title: "Permanent Eyebrows (PMU Brows)",
+    desc: "Permanent eyebrow makeup is a form of cosmetic tattooing. A specialised device implants pigment into the upper layers of the skin to create fuller, more defined eyebrows. The treatment takes 2-3 hours. A retouch procedure will be required 4-6 weeks after the initial treatment.",
+    questions: `
+      <div class="field-group"><label>Have you had previous permanent eyebrow makeup? If yes, please describe (technique, when, by whom)</label><textarea name="sq_prevBrows" rows="2"></textarea></div>
+      <div class="field-group"><label>Do you have any scarring in the eyebrow area?</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_browScar" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_browScar" value="No"> No</label></div></div>
+      <div class="field-group"><label>Have you had eyebrow waxing, threading, or tinting in the last 2 weeks?</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_browWax" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_browWax" value="No"> No</label></div></div>
+      <div class="field-group"><label>Do you use retinol products on or near the brow area?</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_browRetinol" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_browRetinol" value="No"> No</label></div></div>`,
+    risks: ["The treatment is a form of tattooing and is a permanent change to your appearance.","A retouch procedure will be required between 4-6 weeks after the initial treatment.","In rare cases, pigment may migrate under the skin.","The application can be painful.","Pigments will fade over time but remain in the skin indefinitely.","Immediately after, pigment can be 30-50% darker than desired.","Allergic reactions are possible (extremely rare). A negative patch test does not guarantee no reaction.","Infections can occur.","Swelling, redness, and minor bleeding may occur.","Few effective methods exist for pigment removal.","If you have an MRI within 3 months, discuss with your doctor.","Results vary depending on skin type, medications, pH balance, diet, and lifestyle."],
+    precare: ["Do NOT take aspirin, ibuprofen, or coumadin for 2 days before and after.","No alcohol the night before.","Waxing at least 48 hours before. Electrolysis at least 5 days before.","No eyebrow tinting for 2 weeks prior.","Wear your usual makeup to the salon.","Do not make special plans for the day (area may be swollen/red).","Sensitivity patch test at least 24 hours before."],
+    aftercare: ["Colour will be up to 50% DARKER - lightens after 4-7 days. True colour at 4-6 weeks.","Ice packs (in a cloth) may reduce swelling.","Wipe brows with boiled water and clean cloth 2 hours after.","Use gentle facial cleanser during healing. Keep hair away.","If wet, pat dry gently with lint-free tissue. Do not rub.","Do NOT pick, peel, or scratch. Allow natural flaking.","No makeup on the area for 72 hours.","No extreme heat/cold/moisture for 2 weeks (sun, saunas, pools).","No Vaseline-type ointments for 1 week.","Long-term: Maintenance every 12-18 months. Use SPF 30+."],
+    skipAnaesthetic: false
+  },
+  "Lip Blush": {
+    title: "Lip Blush",
+    desc: "Lip blush enhances the natural colour, shape, and definition of the lips by depositing pigment into the upper layers. Treatment takes 2-3 hours. A retouch session will be required 4-6 weeks after the initial treatment.",
+    questions: `
+      <div class="field-group"><label>Do you suffer from cold sores or have you EVER had a cold sore / herpes simplex outbreak? <span class="req">*</span></label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_coldSore" value="Yes" required> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_coldSore" value="No"> No</label></div><div class="section-desc" style="margin-top:8px;font-size:13px"><strong>Important:</strong> If yes, you MUST obtain antiviral medication (e.g. Aciclovir/Zovirax) from your GP. Take 3-4 days before AND after the procedure.</div></div>
+      <div class="field-group"><label>If prone to cold sores, have you arranged antiviral medication?</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_antiviral" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_antiviral" value="No"> No</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_antiviral" value="N/A"> N/A</label></div></div>
+      <div class="field-group"><label>Have you had lip filler injections? If yes, when was your last treatment?</label><input type="text" name="sq_lipFiller"></div>
+      <div class="field-group"><label>Any scarring or unevenness on or around the lips?</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_lipScar" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_lipScar" value="No"> No</label></div></div>
+      <div class="field-group"><label>Previous permanent lip makeup? If yes, please describe</label><textarea name="sq_prevLip" rows="2"></textarea></div>
+      <div class="field-group"><label>Used exfoliating lip products in the last 2 weeks?</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_lipExfoliate" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_lipExfoliate" value="No"> No</label></div></div>`,
+    risks: ["Lip blush is cosmetic tattooing and is semi-permanent.","May trigger cold sore outbreaks in herpes simplex carriers.","Lips will be significantly swollen and darker immediately.","Final colour will be 30-50% lighter than immediately after.","Uneven healing is possible; correction at retouch.","Allergic reactions and infections can occur (rare).","Results vary by lip condition, skin type, medications, lifestyle.","Pigment may not take evenly on scar tissue or filler areas.","Few effective removal methods exist."],
+    precare: ["COLD SORE PREVENTION: Take antiviral medication if you've ever had a cold sore.","No aspirin, ibuprofen, or blood-thinners for 2 days before/after.","No alcohol the night before.","Exfoliate and moisturise lips daily for 1 week before.","No lip filler within 4 weeks before or after.","Avoid excessive sun on lips for 2 weeks prior.","Lips may be swollen - no special plans for the day.","Patch test at least 24 hours before."],
+    aftercare: ["Lips appear 50% darker immediately - fades over 7-10 days.","Keep moisturised with aftercare ointment provided.","Do NOT pick, peel, or scratch.","Avoid spicy, salty, acidic foods for 3-5 days. Use a straw.","No kissing or pressure on lips during healing.","No lip products (except aftercare ointment) for 10 days.","No extreme heat/cold/moisture for 2 weeks.","Brush teeth carefully, avoiding lip contact.","Retouch at 4-6 weeks is essential. Maintenance every 12-18 months. Use SPF lip balm."],
+    skipAnaesthetic: false
+  },
+  "Permanent Eyeliner": {
+    title: "Permanent Eyeliner",
+    desc: "Permanent eyeliner (lash line enhancement) defines the eyes by depositing pigment along the lash line. Treatment takes 1.5-2.5 hours. Eyes remain closed during numbing. A retouch will be required 4-6 weeks after.",
+    questions: `
+      <div class="field-group"><label>Do you wear contact lenses? (Must be removed before treatment)</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_contacts" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_contacts" value="No"> No</label></div></div>
+      <div class="field-group"><label>Do you have eyelash extensions? (Must be removed 3+ days before)</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_lashExt" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_lashExt" value="No"> No</label></div></div>
+      <div class="field-group"><label>Any eye surgery (LASIK, cataract, etc.)? If yes, when?</label><input type="text" name="sq_eyeSurgery"></div>
+      <div class="field-group"><label>Any eye conditions (glaucoma, dry eyes, conjunctivitis, blepharitis)?</label><input type="text" name="sq_eyeConditions" placeholder="Describe or type 'None'"></div>
+      <div class="field-group"><label>History of retinal detachment?</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_retinal" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_retinal" value="No"> No</label></div></div>
+      <div class="field-group"><label>Previous permanent eyeliner? If yes, please describe</label><textarea name="sq_prevEyeliner" rows="2"></textarea></div>
+      <div class="field-group"><label>Can you arrange a ride home in case of temporary blurred vision?</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_rideHome" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_rideHome" value="No"> No</label></div></div>`,
+    risks: ["Permanent eyeliner is cosmetic tattooing near the delicate eye area.","Thin, sensitive skin increases discomfort and healing time.","Swelling, puffiness, and watery eyes for 2-5 days.","Anaesthetic may cause temporary pupil dilation and blurred vision.","If anaesthetic enters the eye, corneal abrasion is rare but possible.","Pigment migration possible in the eye area.","Allergic reactions and infections can occur (rare).","Eyeliner appears bolder initially and softens during healing.","Clients with glaucoma or retinal detachment may not be suitable."],
+    precare: ["Contact lenses MUST be removed. No lenses for 24 hours after. Bring glasses.","Eyelash extensions removed at least 3 days before.","No aspirin, ibuprofen, or blood-thinners for 2 days before/after.","No alcohol the night before.","Do not curl eyelashes on the day.","Arrive without eye makeup if possible.","IMPORTANT: Arrange for someone to drive you home (possible blurred vision).","Patch test at least 24 hours before."],
+    aftercare: ["Keep eyes clean but do not rub or touch.","No eye makeup for 10 days.","No contact lenses for 24 hours.","No eyelash growth serums during healing.","Watery eyes, swelling, puffiness for 2-5 days is normal.","Cold compresses (in clean cloth) for swelling.","No swimming, saunas, or steam for 2 weeks.","Sleep on your back if possible.","No eyelash curler for 2 weeks.","Maintenance every 12-24 months."],
+    skipAnaesthetic: false
+  },
+  "Scalp Micropigmentation": {
+    title: "Scalp Micropigmentation (SMP)",
+    desc: "SMP replicates the appearance of hair follicles using tiny pigment dots. It creates the illusion of fuller hair, defined hairlines, or scar camouflage. SMP will NOT grow hair. Treatment requires 3 sessions, each 2-4 hours, spaced approximately 2 weeks apart.",
+    questions: `
+      <div class="field-group"><label>Primary reason for seeking SMP? <span class="req">*</span></label><textarea name="sq_smpReason" rows="2" required placeholder="e.g. thinning, receding hairline, alopecia, scar camouflage, density fill"></textarea></div>
+      <div class="field-group"><label>Any active scalp skin conditions (psoriasis, eczema, dermatitis, folliculitis)?</label><input type="text" name="sq_scalpCondition" placeholder="Describe or type 'None'"></div>
+      <div class="field-group"><label>Any moles, lesions, or raised scarring (keloids) on the scalp?</label><input type="text" name="sq_scalpLesions" placeholder="Describe or type 'None'"></div>
+      <div class="field-group"><label>Previous scalp micropigmentation? If yes, describe</label><textarea name="sq_prevSmp" rows="2"></textarea></div>
+      <div class="field-group"><label>Scalp surgery or hair transplant? If yes, when?</label><input type="text" name="sq_scalpSurgery"></div>
+      <div class="field-group"><label>Currently using hair loss treatments (Minoxidil, Finasteride, other)?</label><input type="text" name="sq_hairLossTreatment" placeholder="List or type 'None'"></div>
+      <div class="field-group"><label>Any sunburn on the scalp in the last 2 weeks?</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_scalpBurn" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_scalpBurn" value="No"> No</label></div></div>`,
+    risks: ["SMP is cosmetic tattooing and is permanent.","SMP will NOT grow hair.","3 sessions required, spaced approximately 2 weeks apart.","Redness, swelling, and minor bruising after each session.","Dots appear darker/larger initially and shrink as they heal.","Results vary by skin type, scalp condition, and scarring.","Pigment may not take well on scar tissue.","Infections and allergic reactions possible.","Keloid scarring may occur in those predisposed.","MRI within 3 months - discuss with your doctor."],
+    precare: ["Shave/trim scalp to desired length before appointment.","No aspirin, ibuprofen, or blood-thinners for 2 days before/after.","No alcohol the night before.","No products on scalp on the day (no wax, gel, SPF).","Avoid sun on scalp for 2 weeks before.","Arrive with clean, product-free scalp.","Eat a good meal before (sessions are lengthy).","Patch test at least 24 hours before."],
+    aftercare: ["Do not wash scalp for 4 days after each session.","Do not touch, scratch, or pick.","No sweating or exercise for 5 days.","No swimming, saunas, hot tubs for 2 weeks.","No direct sunlight for 4 weeks. Wear a loose hat.","No scalp products for 5 days.","After healing, always use SPF 30-50 on scalp in sunlight.","No razor shaving for 10 days. Electric clippers only after 5 days.","Maintenance every 3-5 years."],
+    skipAnaesthetic: false
+  },
+  "Laser Tattoo Removal": {
+    title: "Laser Tattoo Removal",
+    desc: "Laser tattoo removal uses targeted laser energy to break down ink particles. The body eliminates them naturally over weeks. Most tattoos need 4-10+ sessions, spaced 6-8 weeks apart. Complete removal is not always possible.",
+    questions: `
+      <div class="field-group"><label>Describe the tattoo(s) to be removed (location, size, colours, approximate age) <span class="req">*</span></label><textarea name="sq_tattooDesc" rows="3" required></textarea></div>
+      <div class="field-group"><label>Type of tattoo</label><div class="radio-group" style="flex-direction:column"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_tattooType" value="Professional"> Professional</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_tattooType" value="Amateur"> Amateur / Homemade</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_tattooType" value="Cosmetic PMU"> Cosmetic PMU</label></div></div>
+      <div class="field-group"><label>Previous laser removal attempts? If yes, how many sessions and when?</label><input type="text" name="sq_prevLaser"></div>
+      <div class="field-group"><label>Your skin type</label><select name="sq_skinType"><option value="">Select...</option><option>Very fair (burns easily, never tans)</option><option>Fair (burns easily, tans minimally)</option><option>Medium (burns moderately, tans gradually)</option><option>Olive (rarely burns, tans easily)</option><option>Brown (very rarely burns, tans very easily)</option><option>Dark brown / black (never burns)</option><option>Unsure</option></select></div>
+      <div class="field-group"><label>Sun exposure or fake tan on treatment area in last 4 weeks?</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_sunExposure" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_sunExposure" value="No"> No</label></div></div>
+      <div class="field-group"><label>History of abnormal scarring (keloid or hypertrophic)?</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_keloidsLaser" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_keloidsLaser" value="No"> No</label></div></div>
+      <div class="field-group"><label>Using retinol, retinoid, or photosensitising skincare?</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_retinolLaser" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_retinolLaser" value="No"> No</label></div></div>
+      <div class="field-group"><label>Taking photosensitising medications?</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_photoMeds" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_photoMeds" value="No"> No</label></div></div>
+      <div class="field-group"><label>Pacemaker or electronic implant?</label><div class="radio-group"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_pacemakerLaser" value="Yes"> Yes</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_pacemakerLaser" value="No"> No</label></div></div>
+      <div class="field-group"><label>Your goal</label><div class="radio-group" style="flex-direction:column"><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_laserGoal" value="Complete removal"> Complete removal</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_laserGoal" value="Fading for cover-up"> Fading for a cover-up</label><label class="radio-item" onclick="toggleRadio(this)"><input type="radio" name="sq_laserGoal" value="Partial removal"> Partial removal</label></div></div>`,
+    risks: ["Laser targets pigment with high-energy pulses.","Treatment can be painful (burning/snapping sensation).","Blistering, scabbing, and crusting are normal.","Burns possible, especially on darker or tanned skin.","Scarring possible, including keloid in those predisposed.","Skin lightening (hypopigmentation) or darkening (hyperpigmentation) may occur.","Complete removal is not guaranteed.","4-10+ sessions typically required.","Some ink colours are resistant (light colours, white, some greens).","Allergic reactions possible when ink breaks down (rare).","Skin texture changes possible."],
+    precare: ["No UV or fake tan on the area for 4+ weeks. Skin must be natural colour.","No aspirin, ibuprofen, or blood-thinners for 2 days before.","No alcohol the night before.","Stop retinol/AHA products on area 4+ days before.","Shave the area if hair covers the tattoo.","Arrive with clean skin, no lotions/oils/makeup.","Protective eyewear required throughout.","Be aware the treatment can be painful."],
+    aftercare: ["Area may blister, scab, and feel tender for 1-2 weeks.","Apply antiseptic cream and sterile dressing as instructed.","Do NOT pick, scratch, or burst blisters.","Keep clean and dry. Wash gently with mild soap.","No direct sunlight for 4+ weeks. SPF 50+ once healed.","No swimming, saunas, or hot tubs until healed.","No vigorous exercise for 48 hours.","Avoid tight clothing over treated area.","Contact Enhanced Cosmetics immediately if signs of infection.","Treatments are cumulative. Complete the full course."],
+    skipAnaesthetic: true
+  }
+};
+
+const CONSENT_STATEMENTS = [
+  "I am 18 years old or above.",
+  "I do not have any physical, mental, or medical impairment affecting my ability to consent. I am not under the influence of alcohol or drugs.",
+  "I have disclosed all relevant medical conditions on this form.",
+  "I authorise Denise Lander at Enhanced Cosmetics to perform the procedure.",
+  "I have followed the pre-procedure advice provided.",
+  "I have read the Patch Test Instructions and Anaesthetic Consent (where applicable) and completed the patch test at least 24 hours before.",
+  "I understand that if I did not wait 24 hours after the patch test, Enhanced Cosmetics is not liable for adverse reactions.",
+  "I understand results vary depending on skin, medications, lifestyle, and aftercare. I have no automatic rights to request changes if results differ from expectations.",
+  "I accept responsibility for the agreed colour, shape, and position of the treatment.",
+  "The procedure has been explained. I accept non-toxic pigments are used and multiple applications may be required.",
+  "A retouch can be done between 4 weeks and 3 months after. If outside this window, the current fee applies.",
+  "Pigments will fade but remain in the skin indefinitely.",
+  "Sterile disposable needles and containers are used for each client.",
+  "Swelling, bruising, and redness is normal (usually 4-5 days). I will avoid sun and excessive sweating.",
+  "True colour appears approximately 4 weeks after the procedure.",
+  "I agree to follow all post-procedure advice.",
+  "I have asked all necessary questions to understand the procedure."
+];
+
+// ══════════════════════════════════════════════════
+// FORM LOGIC
+// ══════════════════════════════════════════════════
+let currentStep = 0;
+const totalSteps = 13; // 0-12
+
+function getService() {
+  const r = document.querySelector('input[name="service"]:checked');
+  return r ? r.value : null;
+}
+
+function updateProgress() {
+  const pct = Math.round((currentStep / 12) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = currentStep === 0
+    ? 'Welcome' : `Step ${currentStep} of 12`;
+}
+
+function showStep(n) {
+  document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+  const target = document.querySelector(`[data-step="${n}"]`);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  updateProgress();
+}
+
+function nextStep() {
+  // Validate current step
+  if (!validateStep(currentStep)) return;
+
+  // Before step 7, populate service-specific content
+  if (currentStep === 6) populateServiceContent();
+  // Before step 8, populate risks
+  if (currentStep === 7) populateRisksContent();
+  // Skip anaesthetic for laser
+  if (currentStep === 8) {
+    const svc = getService();
+    if (svc && SERVICE_DATA[svc]?.skipAnaesthetic) {
+      currentStep = 10; // skip to consent
+      showStep(currentStep);
+      return;
+    }
+  }
+  // Before review, build summary
+  if (currentStep === 11) buildReviewSummary();
+
+  currentStep++;
+  showStep(currentStep);
+}
+
+function prevStep() {
+  // Handle skipping back over anaesthetic for laser
+  if (currentStep === 10) {
+    const svc = getService();
+    if (svc && SERVICE_DATA[svc]?.skipAnaesthetic) {
+      currentStep = 9;
+      showStep(currentStep);
+      return;
+    }
+  }
+  currentStep--;
+  if (currentStep < 0) currentStep = 0;
+  showStep(currentStep);
+}
+
+function validateStep(step) {
+  const stepEl = document.querySelector(`[data-step="${step}"]`);
+  if (!stepEl) return true;
+  const required = stepEl.querySelectorAll('[required]');
+  let valid = true;
+  required.forEach(el => {
+    if (el.type === 'radio') {
+      const group = stepEl.querySelectorAll(`[name="${el.name}"]`);
+      const checked = Array.from(group).some(r => r.checked);
+      if (!checked) {
+        group.forEach(r => r.closest('.radio-item')?.classList.add('field-error'));
+        valid = false;
+      }
+    } else if (!el.value.trim()) {
+      el.classList.add('field-error');
+      valid = false;
+    }
+  });
+  if (!valid) {
+    const firstErr = stepEl.querySelector('.field-error');
+    if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  return valid;
+}
+
+// Remove error styling on input
+document.addEventListener('input', e => {
+  e.target.classList.remove('field-error');
+  if (e.target.type === 'radio') {
+    document.querySelectorAll(`[name="${e.target.name}"]`).forEach(r =>
+      r.closest('.radio-item')?.classList.remove('field-error'));
+  }
+});
+
+// ══════════════════════════════════════════════════
+// UI HELPERS
+// ══════════════════════════════════════════════════
+function toggleCheck(el) {
+  setTimeout(() => el.classList.toggle('checked', el.querySelector('input').checked), 10);
+}
+function toggleRadio(el) {
+  setTimeout(() => {
+    const name = el.querySelector('input').name;
+    document.querySelectorAll(`[name="${name}"]`).forEach(r =>
+      r.closest('.radio-item')?.classList.remove('checked'));
+    if (el.querySelector('input').checked) el.classList.add('checked');
+  }, 10);
+}
+function toggleConsent(el) {
+  const cb = el.querySelector('input');
+  cb.checked = !cb.checked;
+  el.classList.toggle('checked', cb.checked);
+}
+
+function makeCollapsible(title, contentHtml) {
+  return `<div style="margin-bottom:12px">
+    <div class="collapsible-trigger">
+      <h4>${title}</h4><span class="arrow">▼</span>
+    </div>
+    <div class="collapsible-content"><div class="info-block" style="margin-top:0;border-top:none;border-radius:0 0 8px 8px">${contentHtml}</div></div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════
+// POPULATE DYNAMIC CONTENT
+// ══════════════════════════════════════════════════
+// Build conditions grid
+const cGrid = document.getElementById('conditionsGrid');
+CONDITIONS.forEach(c => {
+  cGrid.innerHTML += `<label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="conditions" value="${c}"> ${c}</label>`;
+});
+
+// Build previous treatments grid
+const ptGrid = document.getElementById('prevTreatmentsGrid');
+PREV_TREATMENTS.forEach(t => {
+  ptGrid.innerHTML += `<label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="prevTreatments" value="${t}"> ${t}</label>`;
+});
+
+// Build consent statements
+const csDiv = document.getElementById('consentStatements');
+CONSENT_STATEMENTS.forEach((s, i) => {
+  csDiv.innerHTML += `<div class="consent-item dynamic-consent">
+    <input type="checkbox" name="consent_${i}" value="agreed">
+    <span>${s}</span></div>`;
+});
+
+function populateServiceContent() {
+  const svc = getService();
+  if (!svc || !SERVICE_DATA[svc]) return;
+  const d = SERVICE_DATA[svc];
+  document.getElementById('serviceTitle').textContent = d.title;
+  document.getElementById('serviceContent').innerHTML =
+    `<div class="section-desc">${d.desc}</div>${d.questions}`;
+}
+
+function populateRisksContent() {
+  const svc = getService();
+  if (!svc || !SERVICE_DATA[svc]) return;
+  const d = SERVICE_DATA[svc];
+  let html = '';
+  html += makeCollapsible('Risks &amp; Important Information',
+    '<ul>' + d.risks.map(r => `<li>${r}</li>`).join('') + '</ul>');
+  html += `<div class="consent-item dynamic-consent" data-for="risksConsent" style="margin-bottom:16px">
+    <input type="checkbox" name="risksConsent" value="agreed"><span>I have read and understood the risks and important information above. <span class="req">*</span></span></div>`;
+  html += makeCollapsible('Pre-Treatment Advice',
+    '<ul>' + d.precare.map(p => `<li>${p}</li>`).join('') + '</ul>');
+  html += `<div class="consent-item dynamic-consent" data-for="precareConsent" style="margin-bottom:16px">
+    <input type="checkbox" name="precareConsent" value="agreed"><span>I have read and understood the pre-treatment advice. <span class="req">*</span></span></div>`;
+  html += makeCollapsible('Aftercare Information',
+    '<ul>' + d.aftercare.map(a => `<li>${a}</li>`).join('') + '</ul>');
+  html += `<div class="consent-item dynamic-consent" data-for="aftercareConsent">
+    <input type="checkbox" name="aftercareConsent" value="agreed"><span>I have read and understood the aftercare information. <span class="req">*</span></span></div>`;
+  document.getElementById('risksContent').innerHTML = html;
+
+  // Handle anaesthetic section visibility
+  const svcData = SERVICE_DATA[svc];
+  if (svcData.skipAnaesthetic) {
+    document.querySelector('[data-step="9"]').style.display = 'none';
+  }
+
+  // Handle patch test visibility for laser
+  const patchSection = document.getElementById('patchTestSection');
+  if (svcData.skipAnaesthetic) {
+    patchSection.style.display = 'none';
+  } else {
+    patchSection.style.display = 'block';
+  }
+}
+
+function buildReviewSummary() {
+  const svc = getService();
+  const val = (name) => document.querySelector(`[name="${name}"]`)?.value || '';
+  const checked = (name) => Array.from(document.querySelectorAll(`[name="${name}"]:checked`)).map(c => c.value).join(', ') || 'None';
+  const radioVal = (name) => document.querySelector(`[name="${name}"]:checked`)?.value || '—';
+
+  function sectionBlock(title, step, items) {
+    let rows = items.filter(([,v]) => v && v !== '—').map(([label, value]) => {
+      const display = value.length > 80 ? value.substring(0, 80) + '...' : value;
+      return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13.5px">
+        <span style="color:var(--text-light);min-width:140px">${label}</span>
+        <span style="color:var(--text);text-align:right;flex:1;margin-left:12px">${display}</span>
+      </div>`;
+    }).join('');
+    return `<div style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h4 style="font-family:'Cormorant Garamond',serif;color:var(--purple);font-size:17px;margin:0">${title}</h4>
+        <button type="button" onclick="currentStep=${step};showStep(${step})" style="background:none;border:1.5px solid var(--border);border-radius:6px;padding:4px 12px;font-size:12px;color:var(--gold-dark);cursor:pointer;font-family:'Outfit',sans-serif;font-weight:500">Edit</button>
+      </div>
+      ${rows}
+    </div>`;
+  }
+
+  // Build service-specific answers
+  let sqItems = [];
+  const svcData = SERVICE_DATA[svc];
+  if (svc === 'PMU Brows') {
+    sqItems = [['Previous brow PMU', val('sq_prevBrows') || 'None'], ['Brow scarring', radioVal('sq_browScar')], ['Recent waxing/threading', radioVal('sq_browWax')], ['Uses retinol near brows', radioVal('sq_browRetinol')]];
+  } else if (svc === 'Lip Blush') {
+    sqItems = [['Cold sore history', radioVal('sq_coldSore')], ['Antiviral arranged', radioVal('sq_antiviral')], ['Lip filler', val('sq_lipFiller') || 'None'], ['Lip scarring', radioVal('sq_lipScar')], ['Previous lip PMU', val('sq_prevLip') || 'None'], ['Recent lip exfoliation', radioVal('sq_lipExfoliate')]];
+  } else if (svc === 'Permanent Eyeliner') {
+    sqItems = [['Contact lenses', radioVal('sq_contacts')], ['Eyelash extensions', radioVal('sq_lashExt')], ['Eye surgery', val('sq_eyeSurgery') || 'None'], ['Eye conditions', val('sq_eyeConditions') || 'None'], ['Retinal detachment', radioVal('sq_retinal')], ['Previous eyeliner PMU', val('sq_prevEyeliner') || 'None'], ['Ride home arranged', radioVal('sq_rideHome')]];
+  } else if (svc === 'Scalp Micropigmentation') {
+    sqItems = [['Reason for SMP', val('sq_smpReason')], ['Scalp conditions', val('sq_scalpCondition') || 'None'], ['Scalp lesions/keloids', val('sq_scalpLesions') || 'None'], ['Previous SMP', val('sq_prevSmp') || 'None'], ['Scalp surgery', val('sq_scalpSurgery') || 'None'], ['Hair loss treatments', val('sq_hairLossTreatment') || 'None'], ['Recent scalp sunburn', radioVal('sq_scalpBurn')]];
+  } else if (svc === 'Laser Tattoo Removal') {
+    sqItems = [['Tattoo description', val('sq_tattooDesc')], ['Tattoo type', radioVal('sq_tattooType')], ['Previous laser removal', val('sq_prevLaser') || 'None'], ['Skin type', val('sq_skinType')], ['Sun/tan exposure (4 weeks)', radioVal('sq_sunExposure')], ['Keloid history', radioVal('sq_keloidsLaser')], ['Using retinol/photosensitisers', radioVal('sq_retinolLaser')], ['Photosensitising meds', radioVal('sq_photoMeds')], ['Pacemaker/implant', radioVal('sq_pacemakerLaser')], ['Goal', radioVal('sq_laserGoal')]];
+  }
+
+  // Count consents agreed
+  const consentChecked = document.querySelectorAll('[name^="consent_"]:checked').length;
+
+  let html = '';
+  html += sectionBlock('Service', 1, [['Procedure', svc]]);
+  html += sectionBlock('Personal Details', 2, [
+    ['Name', val('firstName') + ' ' + val('lastName')],
+    ['Date of Birth', val('dob')],
+    ['Address', val('address')],
+    ['Email', val('email')],
+    ['Mobile', val('mobile')],
+    ['GP', val('gpName')],
+    ['Surgery', val('surgeryAddress')],
+    ['Emergency Contact', val('emergencyName')],
+    ['Emergency Phone', val('emergencyPhone')]
+  ]);
+  html += sectionBlock('Medications', 3, [
+    ['Medications (6 months)', val('medications') || 'None listed'],
+    ['Recent substances (2 days)', checked('recentSubstances')],
+    ['Recent treatments (12 months)', checked('recentTreatments')]
+  ]);
+  html += sectionBlock('Allergies', 4, [
+    ['Allergies', checked('allergies')],
+    ['Details', val('allergyDetails')]
+  ]);
+  html += sectionBlock('Medical Conditions', 5, [
+    ['Conditions', checked('conditions')],
+    ['Details', val('conditionDetails')]
+  ]);
+  html += sectionBlock('Previous Treatments', 6, [
+    ['Treatments', checked('prevTreatments')],
+    ['Details', val('prevTreatmentDetails')]
+  ]);
+  html += sectionBlock(svc + ' Details', 7, sqItems);
+  html += sectionBlock('Consents', 10, [
+    ['Risks understood', radioVal('risksConsent') === 'agreed' ? '✓ Agreed' : '✗ Not agreed'],
+    ['Pre-care understood', radioVal('precareConsent') === 'agreed' ? '✓ Agreed' : '✗ Not agreed'],
+    ['Aftercare understood', radioVal('aftercareConsent') === 'agreed' ? '✓ Agreed' : '✗ Not agreed'],
+    ['Anaesthetic consent', svcData?.skipAnaesthetic ? 'N/A' : (document.querySelector('[name="anaestheticConsent"]:checked') ? '✓ Agreed' : '✗ Not agreed')],
+    ['General consents', consentChecked + ' of 17 agreed'],
+    ['Photo consent (clinical)', document.querySelector('[name="photoConsentClinical"]:checked') ? '✓ Agreed' : '✗ Not agreed'],
+    ['Photo consent (marketing)', radioVal('photoConsentMarketing')]
+  ]);
+
+  document.getElementById('reviewSummary').innerHTML = html;
+}
+
+// ══════════════════════════════════════════════════
+// FORM SUBMISSION
+// ══════════════════════════════════════════════════
+async function submitForm() {
+  console.log('=== SUBMIT FORM CALLED ===');
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Submitting...';
+
+  try {
+    // Collect all form data
+    console.log('Collecting form data...');
+    const form = document.getElementById('consultForm');
+    const formData = new FormData(form);
+    const data = {};
+
+    // Handle regular fields
+    for (const [key, value] of formData.entries()) {
+      if (data[key]) {
+        data[key] = Array.isArray(data[key]) ? [...data[key], value] : [data[key], value];
+      } else {
+        data[key] = value;
+      }
+    }
+
+    // Convert arrays to comma-separated
+    Object.keys(data).forEach(k => {
+      if (Array.isArray(data[k])) data[k] = data[k].join(', ');
+    });
+
+    data.submittedAt = new Date().toISOString();
+    console.log('Data collected:', JSON.stringify(data).substring(0, 500));
+
+    // ─── GOOGLE SHEETS INTEGRATION ───
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzEItqVStkMEYaRD60QZ6z9noswDX6k59VX9ShiHeojQLDJGzsqtkn0f1eo9l4GdQ/exec';
+
+    console.log('Sending to Google Sheets...');
+    const response = await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: JSON.stringify(data)
+    });
+    console.log('Fetch completed. Response type:', response.type);
+
+    currentStep = 99;
+    showStep(99);
+    document.querySelector('.progress-wrap').style.display = 'none';
+    console.log('=== FORM SUBMITTED SUCCESSFULLY ===');
+  } catch (err) {
+    console.error('=== SUBMIT ERROR ===', err.message, err.stack);
+    btn.disabled = false;
+    btn.textContent = 'Submit My Form';
+    alert('There was an error submitting your form. Please try again or contact Enhanced Cosmetics directly.');
+  }
+}
+
+// Event delegation for dynamically created consent items
+document.addEventListener('click', function(e) {
+  const consentItem = e.target.closest('.dynamic-consent');
+  if (consentItem) {
+    e.stopPropagation();
+    const cb = consentItem.querySelector('input[type="checkbox"]');
+    if (e.target !== cb) {
+      cb.checked = !cb.checked;
+    }
+    consentItem.classList.toggle('checked', cb.checked);
+  }
+});
+
+// Prevent collapsible triggers from interfering with consent items
+document.addEventListener('click', function(e) {
+  const trigger = e.target.closest('.collapsible-trigger');
+  if (trigger && !e.target.closest('.consent-item')) {
+    trigger.classList.toggle('open');
+    const content = trigger.nextElementSibling;
+    if (content) content.classList.toggle('open');
+  }
+});
+
+// Init
+showStep(0);
+</script>
+
+</body>
+</html>
